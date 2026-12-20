@@ -1,6 +1,6 @@
 # k-education-version
 
-K1975 · 多版本文档切换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1975 · 多版本文档切换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多版本文档切换路由器，按主次版本号精确匹配已发布文档版本，拒绝未发布版本或已下线版本。
 
@@ -11,7 +11,7 @@ K1975 · 多版本文档切换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import education_version;`：
 
 ```sh
-k add kense-labs/k-education-version --version "^0.1.0"
+k add kense-labs/k-education-version --version "^0.1.1"
 k lock
 k audit
 ```
