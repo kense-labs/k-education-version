@@ -1,7 +1,7 @@
 namespace education_version;
 
 import std;
-import .internal.core;
+import .internal.education_version_core;
 
 struct VersionRoute {
     ok:          bool = false,
@@ -16,7 +16,7 @@ fn version_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn switch_version(maj: const i64[:], min: const i64[:], active: const bool[:], n: i64, req_maj: i64, req_min: i64) -> VersionRoute {
-    if !core::valid_ver(req_maj, req_min) || n <= 0 || n > maj.len || n > min.len || n > active.len {
+    if !education_version_core::valid_ver(req_maj, req_min) || n <= 0 || n > maj.len || n > min.len || n > active.len {
         return VersionRoute { ok: false, rc: 1, .. };
     }
     for i in 0..n {
