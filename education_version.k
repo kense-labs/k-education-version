@@ -9,13 +9,13 @@ struct VersionRoute {
     matched_idx: i64  = -1,
 }
 
-fn version_diagnostic(rc: i64) -> const u8[:] {
+inline fn version_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_version_number"; }
     return "doc_version_not_available";
 }
 
-fn switch_version(maj: const i64[:], min: const i64[:], active: const bool[:], n: i64, req_maj: i64, req_min: i64) -> VersionRoute {
+inline fn switch_version(maj: const i64[:], min: const i64[:], active: const bool[:], n: i64, req_maj: i64, req_min: i64) -> VersionRoute {
     if !education_version_core::valid_ver(req_maj, req_min) || n <= 0 || n > maj.len || n > min.len || n > active.len {
         return VersionRoute { ok: false, rc: 1, .. };
     }
